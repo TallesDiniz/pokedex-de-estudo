@@ -1,0 +1,85 @@
+{
+  "info": {
+    "name": "Pokédex de estudo — PokéAPI (E1 #7)",
+    "description": "Os 5 endpoints da PokéAPI usados pelo app Pokédex de estudo (FATEC Mogi das Cruzes).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Lista de tipos (/type)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://pokeapi.co/api/v2/type",
+          "protocol": "https",
+          "host": ["pokeapi", "co"],
+          "path": ["api", "v2", "type"]
+        },
+        "description": "Retorna os tipos cadastrados. Atenção: inclui stellar, unknown e shadow além dos 18 tipos usados no app."
+      }
+    },
+    {
+      "name": "2. Tipo Água (/type/water)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://pokeapi.co/api/v2/type/water",
+          "protocol": "https",
+          "host": ["pokeapi", "co"],
+          "path": ["api", "v2", "type", "water"]
+        },
+        "description": "Confirma damage_relations (double_damage_from, half_damage_from, no_damage_from) e lista de pokémons (incluindo variações com id >= 10000)."
+      }
+    },
+    {
+      "name": "3. Pokémon Gyarados (/pokemon/gyarados)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://pokeapi.co/api/v2/pokemon/gyarados",
+          "protocol": "https",
+          "host": ["pokeapi", "co"],
+          "path": ["api", "v2", "pokemon", "gyarados"]
+        },
+        "description": "Confirma id, name, types, stats, sprites.other['official-artwork'].front_default, sprites.front_default, is_default e species.url."
+      }
+    },
+    {
+      "name": "4. Espécie Gyarados (/pokemon-species/130)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://pokeapi.co/api/v2/pokemon-species/130",
+          "protocol": "https",
+          "host": ["pokeapi", "co"],
+          "path": ["api", "v2", "pokemon-species", "130"]
+        },
+        "description": "Confirma is_legendary, is_mythical e generation.name."
+      }
+    },
+    {
+      "name": "5. Lista de nomes para autocomplete (/pokemon?limit=1400)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://pokeapi.co/api/v2/pokemon?limit=1400",
+          "protocol": "https",
+          "host": ["pokeapi", "co"],
+          "path": ["api", "v2", "pokemon"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "1400"
+            }
+          ]
+        },
+        "description": "Confirma count, results e que next vem null (todos os 1351 pokémons vêm em uma única requisição)."
+      }
+    }
+  ]
+}
