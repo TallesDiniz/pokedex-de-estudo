@@ -2,12 +2,12 @@
 
 Contexto para continuar o projeto com um agente de IA. Leia tudo antes de responder ou de mexer em qualquer arquivo.
 
-Última atualização: 26/11/2026. Apresentação em **03/12/2026** (faltam poucos dias; priorize o que vale nota). Repositório, Kanban, esqueleto com rotas e protótipo interativo no Figma prontos — ver seção "Estado atual".
+Última atualização: 30/11/2026. Apresentação em **03/12/2026** (faltam 3 dias; priorize o que vale nota). Esqueleto, protótipo Figma, Postman, APK de debug vazio e `api.js` (contrato fechado) prontos — ver seção "Estado atual".
 
 ## Como trabalhar neste projeto
 
 - Responda em **português (PT-BR)**. Comentários de código, mensagens de commit e textos do app também em PT-BR.
-- **Fase atual:** repositório, Kanban, esqueleto com Vite/rotas/menu (`#4`, `#5`, `#6`) e protótipo interativo no Figma prontos (26/11/2026). **Só gere ou altere código para a tarefa (card do Kanban) que o usuário indicar.** Não adiante etapas, não refatore o que não foi pedido, não crie arquivos fora do escopo do card.
+- **Fase atual (30/11/2026):** esqueleto (`#4`–`#6`), protótipo interativo no Figma, Postman (`#7`), APK de debug vazio (`#11`) e `api.js` + contrato (`#12`, `#13`) concluídos na `main`. **Só gere ou altere código para a tarefa (card do Kanban) que o usuário indicar.** Não adiante etapas, não refatore o que não foi pedido, não crie arquivos fora do escopo do card.
 - Separe sempre o que o grupo **já decidiu** do que é **proposta**. Não trate proposta como decisão.
 - Antes de afirmar qualquer detalhe da PokéAPI, lembre que os campos citados abaixo vêm de conhecimento geral e **precisam ser confirmados no Postman** (a E1 exige isso de qualquer forma). Se o usuário colar uma resposta real da API, ela vale mais que este arquivo.
 - Faça uma pergunta de cada vez quando precisar de uma decisão.
@@ -23,13 +23,12 @@ Contexto para continuar o projeto com um agente de IA. Leia tudo antes de respon
 - Não crie nem edite o documento do grupo no Google Docs por conta própria; o histórico do Docs entra no fator individual e o documento **não pode ser recriado ou copiado**. Pode ajudar com rascunhos de texto para o usuário colar.
 - Dado de teste: não cole dados pessoais nem tokens em código ou commits.
 
-## Estado atual (25/11/2026)
+## Estado atual (30/11/2026)
 
 **Feito**
-- Repositório **público**: https://github.com/TallesDiniz/pokedex-de-estudo (conta do Talles, sem organização). Branch `main`, commit inicial com `README.md`, `.gitignore` e este `CLAUDE.md`.
-- Convites de colaborador (permissão de escrita) enviados para `Pgustavols` e `docarmojoao4` — **aceitação pendente** dos dois.
-- Kanban: https://github.com/TallesDiniz/pokedex-de-estudo/projects/2 — projeto vinculado ao repositório, colunas **A fazer / Fazendo / Feito**, com as 30 Issues (#1 a #30) na coluna "A fazer".
-- Ambiente do Talles (computador do trabalho): `gh` (GitHub CLI) instalado em modo portátil em `%LOCALAPPDATA%\Programs\gh\bin` (sem admin) e no PATH do usuário; token com escopos `repo`, `project`, `workflow`, `gist`, `read:org`. Identidade git configurada **apenas neste repositório** (`Talles Diniz` / `tallessdiniz@gmail.com`).
+- Repositório **público**: https://github.com/TallesDiniz/pokedex-de-estudo (branch `main`), com os 3 integrantes como colaboradores.
+- Kanban: https://github.com/TallesDiniz/pokedex-de-estudo/projects/2 — colunas **A fazer / Fazendo / Feito**, 30 Issues (`#1` a `#30`); cards `#1` a `#6` movidos para "Feito".
+- Ambiente do Talles (computador do trabalho): `gh` (GitHub CLI) em `%LOCALAPPDATA%\Programs\gh\bin` e identidade git local configurada (`Talles Diniz` / `tallessdiniz@gmail.com`). Nota: após o pull do Capacitor, rodar `npm.cmd install` para baixar `@capacitor/*` em `node_modules`.
 
 **Esqueleto (cards #4 e #5, commitados na `main`):** `package.json` só com `vite` (^7.3.1) em devDependencies, `vite.config.js` (root `src/`, build em `dist/`, sem Tailwind), `src/index.html`, `css/style.css`, `js/main.js`, `rotas/rotas.js`, `navbar/navbar.js`, `paginas/{inicio,favoritos,sobre}/` provisórias e `servicos/` vazia (`.gitkeep`; os arquivos são da frente A). Validado com `npm install`, `npm run dev` e `npm run build` em pasta limpa. **Capacitor e APK de debug vazio (card #11, 28/11/2026):** `@capacitor/core`, `@capacitor/android` e `@capacitor/cli` instalados; `capacitor.config.json` com `webDir: "dist"` e pasta `android/` gerada (`npx.cmd cap add android`). Ambiente configurado nesta máquina com Temurin JDK 21 (`JAVA_HOME`) e Android SDK (`ANDROID_HOME = %LOCALAPPDATA%\Android\Sdk`, `android-36`, `build-tools 35/36`). APK de debug vazio compilado com sucesso em `android/app/build/outputs/apk/debug/app-debug.apk` (~4,1 MB) via `.\gradlew.bat assembleDebug`.
 
@@ -39,6 +38,13 @@ Contexto para continuar o projeto com um agente de IA. Leia tudo antes de respon
 - Edição: https://www.figma.com/design/44MvU7mjgwUiLh0occiBC3
 - Modo Protótipo (clicável): https://www.figma.com/proto/44MvU7mjgwUiLh0occiBC3?node-id=5-2
 - Contém coleção `Tokens (tokens.css)` (43 variáveis com sintaxe CSS `var(--...)`), estilos de tipografia/sombra, `Component Sets` (`ChipTipo` com 18 tipos em PT-BR, `Botao`, `ChipFiltro`, `NavbarInferior`) e as 6 telas mobile a `360px` com 33 interações e 2 fluxos (*Fluxo Principal* e *Estados*).
+
+**Postman e validação da PokéAPI (card #7, 28/11/2026):** collection pronta para importar em `docs/postman/pokeapi-collection.json` e respostas reais documentadas em `docs/postman/testes-api.md` (5 endpoints `200 OK`; confirmados `id >= 10000` em `/type/water` e tipos extras `stellar`/`unknown`/`shadow` em `/type`).
+
+**Frente A — `api.js` e contrato (cards #12 e #13, 29/11/2026, Paulo):** `src/js/servicos/api.js` implementado com `fetch` isolado, timeout de `10 s`, classe `ErroApi` (`'sem-internet'`, `'vazio'`, `'erro'`), `TIPOS_EM_PT`, `normalizarNome` e conversores (`buscarPokemon`, `buscarEspecie`, `buscarTipo`, `buscarNomes`). Contrato fechado em `docs/modelo-de-dados.md` (única proposta pendente: formato de retorno do `efetividade.js` na seção 6).
+
+**Documento entregável (30/11/2026):** rascunhos prontos (seções 1, 2, 3, 4, 6, 7 e 9) para o Talles colar no Google Docs; faltam os prints do Postman (`#10`), testes de falha (`#29`), dificuldades reais e conclusão (`#30`).
+
 - No Windows deste computador, o PowerShell bloqueia `npm.ps1` (política de execução): usar `npm.cmd run dev` ou rodar no Prompt de Comando/Git Bash.
 
 **Mapa das Issues** (a Issue é o card do plano; a numeração não bate com o número do card)
@@ -53,10 +59,11 @@ Convenção de commit: citar a Issue, ex.: `rotas e navbar (#6)`.
 - Frentes definidas: **A (Dados) = Paulo**, **B (Telas e CSS) = João Pedro** (card #3).
 - Datas: **E1, E2 e E3 vencem todas em 03/12/2026**, junto com a entrega e a apresentação.
 
-**Pendências imediatas**
-1. Trocar a view do Project para **Board** (a API do GitHub não cria view de quadro; feito manualmente pela interface): no projeto, `View 1` → `···` → Layout → Board.
-2. Mover o card **#3** para "Feito" e atribuir os cards de cada frente ao responsável.
-3. Confirmar como o professor recebe o link — o repositório público dispensa convite.
+**Pendências imediatas (30/11/2026)**
+1. Mover cards `#7` e `#11` para "Feito" (e fechar Issues `#1` a `#7`, `#11` se concluídas) + definir responsável pelo `#29`.
+2. Frente C (Talles): concluir documento E1 (`#9`, `#10`), implementar `#22` (Sobre) e `#26`/`#27` (Favoritos com `Preferences` + erro de gravação).
+3. Frente A (Paulo): `cache.js` (`#23`, `#25`), `efetividade.js` (`#14`) e busca/filtros (`#15`).
+4. Frente B (João Pedro): `tokens.css`/`base.css`/estados (`#16`–`#18`) e telas Início, Resultados e Detalhe (`#19`–`#21`).
 
 **Continuar em outro computador**
 - `git clone https://github.com/TallesDiniz/pokedex-de-estudo`
@@ -123,9 +130,9 @@ Convenção de commit: citar a Issue, ex.: `rotas e navbar (#6)`.
 1. ~~Criar repositório e Kanban~~ — **feito em 25/11/2026** (ver "Estado atual").
 2. ~~Atribuir as frentes A e B~~ — **feito**: A = Paulo, B = João Pedro (card #3).
 3. ~~Conferir as datas de E1, E2 e E3~~ — **todas em 03/12/2026**.
-4. **Esqueleto rodando** (frente C, cards #4 e #5): base do KiOferta com `servicos/` no lugar de `dadosMockados/`, Vite, rotas e menu (#6), validado com `npm install` e `npm run dev` em pasta limpa.
-5. **Postman** (todos, card #7): testar os endpoints listados abaixo e guardar os prints para o documento.
-6. **APK de debug vazio** (frente C, card #11): descobrir cedo se Android Studio e JDK funcionam.
+4. ~~**Esqueleto rodando**~~ — **feito** (cards `#4`, `#5`, `#6`).
+5. ~~**Postman**~~ — **feito em 28/11/2026** (card `#7`, `docs/postman/`).
+6. ~~**APK de debug vazio**~~ — **feito em 28/11/2026** (card `#11`, `android/`).
 
 ## Desenho proposto (ponto de partida; rever livremente)
 
