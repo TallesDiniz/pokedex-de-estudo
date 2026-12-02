@@ -184,15 +184,39 @@ normalizarNome('Mr. Mime') // 'mr-mime'
 
 ---
 
-## 8. Entrada de cache e Favorito (já decididos no `CLAUDE.md`)
+## 8. Cache (entregue no card #23)
 
-Não são produzidos pelo `api.js`, mas fazem parte do contrato com as telas:
+`src/js/servicos/cache.js` guarda o resultado **já convertido** no `localStorage`, com a hora em que foi salvo. As telas não montam chave nem sabem que existe cache — usam os atalhos:
 
 ```js
-// cache.js — entrada guardada no localStorage, com chave prefixada 'cache:'
-{ dados: /* objeto já convertido */, salvoEm: 1732900000000 }
+import { pokemonComCache, especieComCache, tipoComCache, nomesComCache } from './servicos/cache.js'
 
-// Preferences (favoritos) — resumo já convertido, para funcionar offline
+const { dados, origem, salvoEm, desatualizado } = await pokemonComCache('gyarados')
+```
+
+| Campo | Significado |
+|---|---|
+| `dados` | o objeto do contrato (seções 1 a 4), igual ao que o `api.js` devolveria |
+| `origem` | `'rede'` (veio da API agora) ou `'cache'` (veio do aparelho) |
+| `salvoEm` | `Date.now()` de quando aquele dado foi guardado |
+| `desatualizado` | `true` **só** quando a rede falhou e devolvemos o cache vencido |
+
+Atalhos disponíveis: `pokemonComCache(nomeOuId)`, `especieComCache(idEspecie)`, `tipoComCache(nome)`, `nomesComCache()`. Todos com validade de 24 h (`VALIDADE_PADRAO`).
+
+**Para a frente B (aviso "dados de 14h32", card #24):** o aviso aparece quando `origem === 'cache'` **e** (`desatualizado` ou `navigator.onLine === false`). O `desatualizado` cobre o caso da rede ter falhado; o `navigator.onLine` cobre o modo avião com cache ainda válido, em que o app nem tenta a rede. A hora exibida vem de `salvoEm`.
+
+O storage guardado é:
+
+```js
+// localStorage, chave 'cache:pokemon:gyarados'
+{ dados: /* objeto convertido */, salvoEm: 1732900000000 }
+```
+
+Chaves sempre com o prefixo `cache:` — a chave dos favoritos do Preferences (sem prefixo) nunca é tocada. Se o `localStorage` encher (`QuotaExceededError`), o `cache.js` apaga a entrada **mais antiga** e tenta gravar de novo, até 5 vezes; se ainda não couber, segue sem guardar e a tela usa os dados da rede normalmente.
+
+**Favorito** (Preferences, frente C) continua sendo o resumo já convertido, independente do cache:
+
+```js
 { id: 130, nome: 'gyarados', tipos: ['water', 'flying'], imagem: '…', total: 540 }
 ```
 
@@ -212,6 +236,6 @@ Não são produzidos pelo `api.js`, mas fazem parte do contrato com as telas:
 
 ## 10. O que ainda falta (minhas próximas tasks)
 
-1. `cache.js` — `buscarComCache(chave, validade, buscador)` envolvendo as funções acima, com origem e `salvoEm`.
-2. `efetividade.js` — cálculo dos multiplicadores (seção 6, aguardando confirmação da frente B).
-3. Busca de candidatos + filtros (lendário, mítico, variações, geração) e a chave `resultado:{alvo}`.
+1. ~~`cache.js`~~ — **entregue no card #23**: `buscarComCache` com cache primeiro e validade, mais os atalhos `pokemonComCache`, `especieComCache`, `tipoComCache` e `nomesComCache`.
+2. `efetividade.js` — **entregue no card #14**: `buscarEfetividade(tipos)` devolve `{ contra, fraquezas, resistencias, imunidades }` no formato da seção 6. A tela Detalhe ainda usa mock; a troca é do card #21 (frente B).
+3. Busca de candidatos + filtros (lendário, mítico, variações, geração) e a chave `resultado:{alvo}` — card #20, o único caso de "rede primeiro".
