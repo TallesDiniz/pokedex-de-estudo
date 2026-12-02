@@ -149,23 +149,23 @@ O aviso "dados de 14h32" **não** é decidido aqui: vem do `cache.js`, que infor
 
 ---
 
-## 6. Efetividade (proposta — `efetividade.js`, ainda não escrito)
+## 6. Efetividade (**entregue no card #14**)
 
-Esta é a **única parte do contrato que ainda é proposta**, para a frente B confirmar antes de eu codar:
+`src/js/servicos/efetividade.js` — `buscarEfetividade(tipos)` recebe os tipos do pokémon (ex. `['water', 'flying']`) e devolve:
 
 ```js
 {
   // Sempre 18 itens, ordenados do maior multiplicador para o menor
-  contra: [{ tipo: 'grass', multiplicador: 4 }, { tipo: 'electric', multiplicador: 2 }, /* … */],
+  contra: [{ tipo: 'electric', multiplicador: 4 }, { tipo: 'rock', multiplicador: 2 }, /* … */],
 
   // Os mesmos dados, já agrupados por faixa, para o Detalhe
-  fraquezas: [{ tipo: 'grass', multiplicador: 4 }, { tipo: 'electric', multiplicador: 2 }],
-  resistencias: [{ tipo: 'ice', multiplicador: 0.5 }],
+  fraquezas: [{ tipo: 'electric', multiplicador: 4 }, { tipo: 'rock', multiplicador: 2 }],
+  resistencias: [{ tipo: 'fire', multiplicador: 0.5 }],
   imunidades: [{ tipo: 'ground', multiplicador: 0 }]
 }
 ```
 
-`multiplicador` só assume `4`, `2`, `1`, `0.5`, `0.25` ou `0`. O 4x fica destacado no Resultados.
+`multiplicador` só assume `4`, `2`, `1`, `0.5`, `0.25` ou `0`. O 4x fica destacado no Resultados. A tela usa `contra.filter(item => item.multiplicador >= 2)` para os tipos efetivos. Em caso de falha da API o erro sobe como `ErroApi`, e só a seção de fraquezas fica em erro.
 
 ---
 
@@ -238,4 +238,18 @@ Chaves sempre com o prefixo `cache:` — a chave dos favoritos do Preferences (s
 
 1. ~~`cache.js`~~ — **entregue no card #23**: `buscarComCache` com cache primeiro e validade, mais os atalhos `pokemonComCache`, `especieComCache`, `tipoComCache` e `nomesComCache`.
 2. `efetividade.js` — **entregue no card #14**: `buscarEfetividade(tipos)` devolve `{ contra, fraquezas, resistencias, imunidades }` no formato da seção 6. A tela Detalhe ainda usa mock; a troca é do card #21 (frente B).
-3. Busca de candidatos + filtros (lendário, mítico, variações, geração) e a chave `resultado:{alvo}` — card #20, o único caso de "rede primeiro".
+3. Busca de candidatos + filtros (lendário, mítico, variações, geração) e a chave `resultado:{alvo}` — card #20, o único caso de "rede primeiro". **Entregue**: `src/js/servicos/resultado.js` exporta `buscarResultado(nome)`.
+
+## 11. Resultados com dados reais (card #20, entregue)
+
+`src/js/servicos/resultado.js` junta `api.js` + `efetividade.js` + `cache.js` e devolve o mesmo formato do mock da frente B:
+
+```js
+const { dados, origem, salvoEm } = await buscarResultado('gyarados')
+// dados = { alvo, efetividade: { contra, fraquezas, resistencias, imunidades }, candidatos }
+// candidatos = { id, nome, tipos, imagem, total, variacao, lendario, mitico, geracao }
+```
+
+- `candidatos` vem **ordenado por total, sem filtro aplicado** — quem filtra é a tela (`aplicarFiltros`), que já está pronta no `resultados.js`.
+- É o único caso de **rede primeiro** (`VALIDADE_RESULTADO = 0`): sempre tenta a rede e, se falhar, devolve o último resultado guardado em `cache:resultado:{nome}`.
+- **Limite conhecido (vai para a seção 10 do documento):** a API não devolve os stats na lista de um tipo, então cada candidato custa uma chamada. A busca avalia no máximo **40 candidatos**, amostrados ao longo da lista inteira de cada tipo efetivo (não só os primeiros ids), em lotes de 10 chamadas simultâneas. Medido: ~1,2 s na primeira busca e ~20 ms na segunda (pokémon e espécies ficam em cache de 24 h).
