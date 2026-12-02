@@ -1,0 +1,99 @@
+/*
+  base.css — estilos que valem para o app inteiro (reset, texto, container, campos).
+  Só Flexbox (sem Grid) e só cores vindas de tokens.css.
+  O visual de cada tela fica no CSS da própria tela.
+*/
+
+/* Reset simples: o padding e a borda entram na largura, então nada estoura os 360 px */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-familia);
+  font-size: var(--fonte-corpo);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Container central: ocupa 100% a 360 px e para em 440 px em telas maiores.
+   O padding-bottom reserva espaço para a navbar fixa não cobrir o último card. */
+#app {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: var(--espaco-lg);
+  padding-bottom: 76px;
+}
+
+h1 {
+  margin: 0 0 var(--espaco-sm);
+  font-size: var(--fonte-titulo);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+h2 {
+  margin: 0 0 var(--espaco-sm);
+  font-size: var(--fonte-secao);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+p {
+  margin: 0 0 var(--espaco-md);
+}
+
+a {
+  color: var(--cor-primaria);
+}
+
+/* Imagens nunca passam da largura do espaço onde estão */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Campos e botões: mesma fonte do app e área de toque de pelo menos 40 px */
+button,
+input,
+select {
+  font-family: inherit;
+  font-size: var(--fonte-corpo);
+  min-height: 40px;
+  border-radius: var(--raio-sm);
+}
+
+input,
+select {
+  min-width: 0;
+  padding: 0 var(--espaco-md);
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+}
+
+input::placeholder {
+  color: var(--cor-texto-suave);
+}
+
+button {
+  padding: 0 var(--espaco-lg);
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  cursor: pointer;
+}
+
+/* Foco visível para quem navega pelo teclado */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+}

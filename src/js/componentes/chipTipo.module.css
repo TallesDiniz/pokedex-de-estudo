@@ -1,0 +1,20 @@
+/* CSS Module do chip de tipo. Só Flexbox e só cores de tokens.css. */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--espaco-xs) var(--espaco-md);
+  border-radius: var(--raio-pill);
+  color: var(--cor-texto-inverso);
+  font-size: var(--fonte-legenda);
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Anel de destaque do 4×: um espaço da cor da superfície e depois a linha escura */
+.destaque {
+  box-shadow:
+    0 0 0 2px var(--cor-superficie),
+    0 0 0 4px var(--cor-texto);
+}

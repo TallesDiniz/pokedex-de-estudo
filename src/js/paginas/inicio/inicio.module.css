@@ -1,0 +1,183 @@
+/*
+  CSS Module da tela Início: as classes daqui só valem para inicio.js.
+  Só Flexbox e só cores de tokens.css (sem Grid e sem largura fixa em item flex).
+*/
+
+.tela {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-lg);
+}
+
+/* Título e subtítulo centralizados */
+.cabecalho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--espaco-sm);
+  padding-top: var(--espaco-lg);
+}
+
+.titulo,
+.subtitulo {
+  margin: 0;
+}
+
+.subtitulo {
+  color: var(--cor-texto-secundario);
+}
+
+/* Cartão de busca e cartão de exemplos, um embaixo do outro */
+.blocos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-lg);
+}
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-md);
+  margin: 0;
+  padding: var(--espaco-lg);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  box-shadow: var(--sombra-card);
+}
+
+/* Campo: ícone + input dentro de uma mesma borda */
+.campo {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+  padding: 0 var(--espaco-md);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-sm);
+}
+
+.campo:focus-within {
+  border-color: var(--cor-primaria);
+}
+
+/* O input ocupa o resto da linha e perde a borda própria (a borda é do .campo) */
+.campo input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.campo input:focus-visible {
+  outline: none;
+}
+
+/* Lista de sugestões logo abaixo do campo */
+.sugestoes {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  box-shadow: var(--sombra-dropdown);
+  overflow: hidden;
+}
+
+/* O atributo hidden perderia para o display: flex acima, então reforçamos */
+.sugestoes[hidden] {
+  display: none;
+}
+
+.sugestao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-md);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--espaco-sm) var(--espaco-md);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+}
+
+/* Linha divisória entre as sugestões */
+.sugestoes li + li .sugestao {
+  border-top: 1px solid var(--cor-borda);
+}
+
+.sugestao:hover,
+.sugestao:focus-visible {
+  background: var(--cor-superficie-hover);
+}
+
+.sugestao:focus-visible {
+  outline-offset: -2px;
+}
+
+/* min-width: 0 deixa nomes longos quebrarem em vez de causar rolagem lateral */
+.sugestaoNome {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+}
+
+.sugestaoNumero {
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-legenda);
+}
+
+/* Mensagem de busca inválida */
+.aviso {
+  margin: 0;
+  padding: var(--espaco-sm) var(--espaco-md);
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro-texto);
+  border-radius: var(--raio-sm);
+}
+
+.botao {
+  min-height: 44px;
+  border: 0;
+  background: var(--cor-primaria);
+  color: var(--cor-texto-inverso);
+  font-weight: 600;
+}
+
+.botao:hover {
+  background: var(--cor-primaria-escura);
+}
+
+/* Exemplos: quebram de linha quando não cabem (flex-wrap) */
+.exemplos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-sm);
+}
+
+.exemplosRotulo {
+  color: var(--cor-texto-secundario);
+}
+
+.chip {
+  padding: 0 var(--espaco-md);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pill);
+  background: var(--cor-superficie-hover);
+  color: var(--cor-texto);
+  text-transform: capitalize;
+}
+
+.chip:hover {
+  background: var(--cor-primaria-suave);
+}

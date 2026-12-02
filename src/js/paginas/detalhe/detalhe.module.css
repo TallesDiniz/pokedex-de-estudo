@@ -1,0 +1,211 @@
+/*
+  CSS Module da tela Detalhe: as classes daqui só valem para detalhe.js.
+  Só Flexbox e só cores de tokens.css (sem Grid e sem largura fixa em item flex).
+*/
+
+.tela {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-md);
+}
+
+/* ---------- Topo: Voltar à esquerda, Favoritar à direita ---------- */
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-sm);
+}
+
+.botaoTopo {
+  min-height: 44px;
+  padding: 0 var(--espaco-md);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-sm);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-weight: 600;
+}
+
+/* Favoritado: botão no vermelho suave (o JS troca o aria-pressed) */
+.botaoTopo[aria-pressed='true'] {
+  border-color: var(--cor-primaria);
+  background: var(--cor-primaria-suave);
+  color: var(--cor-primaria-escura);
+}
+
+/* Base dos cards */
+.cartao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-md);
+  margin: 0;
+  padding: var(--espaco-lg);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  box-shadow: var(--sombra-card);
+}
+
+/* ---------- Card principal, centralizado em coluna ---------- */
+.cartaoPrincipal {
+  align-items: center;
+}
+
+/* Quadro claro atrás da imagem; a imagem nunca passa de 200 px nem do quadro */
+.quadroImagem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  padding: var(--espaco-md);
+  background: var(--cor-superficie-hover);
+  border-radius: var(--raio-sm);
+}
+
+.imagem {
+  flex: 0 1 auto;
+  max-width: 200px;
+  height: auto;
+}
+
+/* Sem imagem: um "?" cujo tamanho vem do texto, não de largura fixa */
+.semImagem {
+  padding: var(--espaco-lg) var(--espaco-xl);
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-titulo);
+  font-weight: 700;
+}
+
+.titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--espaco-sm);
+}
+
+.nome {
+  margin: 0;
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+}
+
+.numero {
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-secao);
+  font-weight: 600;
+}
+
+/* Linhas de chips (quebram de linha quando não cabem) */
+.chips {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: var(--espaco-sm);
+  min-width: 0;
+}
+
+.cartaoPrincipal .chips {
+  flex: 0 1 auto;
+  justify-content: center;
+}
+
+.tituloSecao {
+  margin: 0;
+  font-size: var(--fonte-titulo);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* ---------- Status base ---------- */
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-sm);
+}
+
+/* Cada linha: rótulo | valor | barra (a barra ocupa o que sobrar) */
+.stat {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+}
+
+.statRotulo {
+  flex: 0 1 84px;
+  min-width: 0;
+}
+
+.statValor {
+  flex: 0 1 36px;
+  text-align: right;
+  font-weight: 600;
+}
+
+.trilha {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--cor-borda);
+  border-radius: var(--raio-pill);
+}
+
+/* A largura da barra vem do JS (em %); aqui só a altura e a cor */
+.barra {
+  height: 8px;
+  background: var(--cor-primaria);
+  border-radius: var(--raio-pill);
+}
+
+.barraAlta {
+  background: var(--cor-sucesso);
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--espaco-md);
+  border-top: 1px solid var(--cor-borda);
+}
+
+.totalRotulo {
+  font-weight: 700;
+}
+
+.totalValor {
+  color: var(--cor-primaria);
+  font-size: var(--fonte-secao);
+  font-weight: 700;
+}
+
+/* ---------- Fraquezas, resistências e imunidades ---------- */
+.area {
+  display: flex;
+  flex-direction: column;
+}
+
+.faixas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-md);
+}
+
+/* Rótulo à esquerda e chips à direita; os chips quebram de linha se precisar */
+.faixa {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+}
+
+.faixaRotulo {
+  flex: 0 1 112px;
+  min-width: 0;
+}
+
+.nota {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+  text-align: center;
+}

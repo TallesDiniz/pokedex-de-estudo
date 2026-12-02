@@ -1,0 +1,77 @@
+/*
+  estados.css — visual dos quatro estados (carregando, erro, vazio, sem internet)
+  e da faixa de aviso offline. Usado por js/estados/estados.js.
+  Só Flexbox e só cores de tokens.css.
+*/
+
+/* Cartão centralizado em coluna, igual para os quatro estados */
+.estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--espaco-md);
+  padding: var(--espaco-xl) var(--espaco-lg);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  box-shadow: var(--sombra-card);
+}
+
+.estado-titulo,
+.estado-texto {
+  margin: 0;
+}
+
+.estado-texto {
+  color: var(--cor-texto-secundario);
+}
+
+/* Erro e sem internet: título na cor de erro */
+.estado-erro .estado-titulo,
+.estado-sem-internet .estado-titulo {
+  color: var(--cor-erro-texto);
+}
+
+/* Carregando: o título pulsa de leve (sem tamanho fixo, para caber em qualquer largura) */
+.estado-carregando .estado-titulo {
+  animation: pulsar 1.2s ease-in-out infinite;
+}
+
+@keyframes pulsar {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Quem prefere menos movimento não vê a animação */
+@media (prefers-reduced-motion: reduce) {
+  .estado-carregando .estado-titulo {
+    animation: none;
+  }
+}
+
+/* Botão de saída: "Tentar de novo" ou "Limpar filtros" */
+.estado-botao {
+  max-width: 100%;
+  border: 0;
+  background: var(--cor-primaria);
+  color: var(--cor-texto-inverso);
+  font-weight: 600;
+}
+
+.estado-botao:hover {
+  background: var(--cor-primaria-escura);
+}
+
+/* Faixa "Sem internet · dados de 14h32" no topo da tela */
+.aviso-offline {
+  margin-bottom: var(--espaco-lg);
+  padding: var(--espaco-sm) var(--espaco-md);
+  background: var(--cor-aviso-fundo);
+  color: var(--cor-aviso-texto);
+  border: 1px solid var(--cor-aviso-borda);
+  border-radius: var(--raio-sm);
+  font-size: var(--fonte-legenda);
+  font-weight: 500;
+}

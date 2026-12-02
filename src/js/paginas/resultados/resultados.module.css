@@ -1,0 +1,230 @@
+/*
+  CSS Module da tela Resultados: as classes daqui só valem para resultados.js.
+  Só Flexbox e só cores de tokens.css (sem Grid e sem largura fixa em item flex).
+*/
+
+.tela {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-md);
+}
+
+/* Base dos cards (alvo, tipos efetivos, filtros) */
+.cartao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-md);
+  margin: 0;
+  padding: var(--espaco-lg);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  box-shadow: var(--sombra-card);
+}
+
+/* ---------- Card do pokémon buscado: imagem + coluna de texto ---------- */
+.cartaoAlvo {
+  flex-direction: row;
+  align-items: center;
+}
+
+/* A imagem encolhe até 72 px de largura, mas nunca passa disso */
+.imagemAlvo {
+  flex: 0 0 auto;
+  max-width: 72px;
+  height: auto;
+}
+
+/* min-width: 0 deixa a coluna encolher e nomes longos quebrarem a linha */
+.alvoTexto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espaco-sm);
+  min-width: 0;
+}
+
+.alvoTitulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espaco-sm);
+}
+
+.alvoNome {
+  margin: 0;
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+}
+
+.alvoNumero {
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-secao);
+  font-weight: 600;
+}
+
+/* Quando não há imagem: um "?" cujo tamanho vem do texto, não de largura fixa */
+.semImagem {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espaco-md) var(--espaco-lg);
+  background: var(--cor-superficie-hover);
+  border-radius: var(--raio-sm);
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-titulo);
+  font-weight: 700;
+}
+
+/* ---------- Linhas de chips (quebram de linha quando não cabem) ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-sm);
+}
+
+.chipsCentro {
+  justify-content: center;
+}
+
+/* ---------- Card dos tipos efetivos ---------- */
+.cartaoEfetivos {
+  align-items: center;
+  text-align: center;
+}
+
+.tituloCentral {
+  margin: 0;
+}
+
+/* Nome do pokémon dentro de um título: primeira letra maiúscula */
+.nomeProprio {
+  text-transform: capitalize;
+}
+
+/* ---------- Filtros ---------- */
+.filtrosRotulo {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-legenda);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-sm);
+}
+
+.filtro {
+  padding: 0 var(--espaco-md);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pill);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+}
+
+/* Filtro ligado (o JS troca o aria-pressed) */
+.filtro[aria-pressed='true'] {
+  border-color: var(--cor-primaria);
+  background: var(--cor-primaria-suave);
+  color: var(--cor-primaria-escura);
+  font-weight: 600;
+}
+
+/* O select cresce para ocupar o que sobrar da linha */
+.geracao {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ---------- Lista dos melhores ---------- */
+.tituloLista {
+  margin: var(--espaco-sm) 0 0;
+}
+
+.areaLista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-md);
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Card horizontal clicável: imagem | nome e tipos | total | seta */
+.cartaoPokemon {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+  padding: var(--espaco-md);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  box-shadow: var(--sombra-card);
+  color: var(--cor-texto);
+  text-decoration: none;
+}
+
+.cartaoPokemon:hover {
+  background: var(--cor-superficie-hover);
+}
+
+.imagemPokemon {
+  flex: 0 0 auto;
+  max-width: 56px;
+  height: auto;
+}
+
+/* min-width: 0 na coluna do meio evita rolagem lateral com nomes longos a 360 px */
+.pokemonTexto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espaco-xs);
+  min-width: 0;
+}
+
+.pokemonNome {
+  margin: 0;
+  font-size: var(--fonte-secao);
+  font-weight: 600;
+  line-height: 1.35;
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+}
+
+.total {
+  flex: 0 0 auto;
+  padding: var(--espaco-xs) var(--espaco-sm);
+  background: var(--cor-superficie-hover);
+  border-radius: var(--raio-pill);
+  color: var(--cor-texto-secundario);
+  font-size: var(--fonte-legenda);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.seta {
+  flex: 0 0 auto;
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-titulo);
+  line-height: 1;
+}
+
+/* Textos curtos de aviso (sem efeitos, poucos resultados) */
+.nota {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+  text-align: center;
+}

@@ -1,0 +1,69 @@
+/*
+  tokens.css — única fonte de cores, fontes, espaçamentos e bordas do app.
+  Regra do enunciado (L3): nenhum outro arquivo CSS pode ter cor solta;
+  todos usam var(--nome) definido aqui.
+  Valores vêm de docs/layout/guia-de-layout.md (mesmos do protótipo no Figma).
+*/
+:root {
+  /* Cores principais */
+  --cor-primaria: #DC2626;
+  --cor-primaria-escura: #B91C1C;
+  --cor-primaria-suave: #FEE2E2;
+  --cor-fundo: #F7F8FA;
+  --cor-superficie: #FFFFFF;
+  --cor-superficie-hover: #F3F4F6;
+  --cor-texto: #111827;
+  --cor-texto-secundario: #4B5563;
+  --cor-texto-suave: #6B7280;
+  --cor-texto-inverso: #FFFFFF;
+  --cor-borda: #E5E7EB;
+
+  /* Cores dos estados (aviso offline, erro, sucesso) */
+  --cor-aviso-fundo: #FEF3C7;
+  --cor-aviso-texto: #92400E;
+  --cor-aviso-borda: #FDE68A;
+  --cor-erro-fundo: #FEE2E2;
+  --cor-erro-texto: #991B1B;
+  --cor-sucesso: #16A34A;
+
+  /* Cores dos 18 tipos (a chave é a mesma da PokéAPI, em inglês) */
+  --tipo-water: #2563EB;
+  --tipo-fire: #EA580C;
+  --tipo-electric: #CA8A04;
+  --tipo-grass: #16A34A;
+  --tipo-rock: #78716C;
+  --tipo-ground: #B45309;
+  --tipo-ice: #0284C7;
+  --tipo-flying: #6366F1;
+  --tipo-dragon: #4F46E5;
+  --tipo-poison: #9333EA;
+  --tipo-fighting: #B91C1C;
+  --tipo-psychic: #DB2777;
+  --tipo-bug: #65A30D;
+  --tipo-ghost: #5B21B6;
+  --tipo-dark: #374151;
+  --tipo-steel: #475569;
+  --tipo-fairy: #EC4899;
+  --tipo-normal: #6B7280;
+
+  /* Tipografia (fonte do sistema: funciona offline e no APK) */
+  --fonte-familia: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fonte-titulo: 1.375rem;
+  --fonte-secao: 1rem;
+  --fonte-corpo: 0.875rem;
+  --fonte-legenda: 0.75rem;
+
+  /* Espaçamentos (múltiplos de 4px) */
+  --espaco-xs: 4px;
+  --espaco-sm: 8px;
+  --espaco-md: 12px;
+  --espaco-lg: 16px;
+  --espaco-xl: 24px;
+
+  /* Bordas e sombras */
+  --raio-sm: 8px;
+  --raio-md: 12px;
+  --raio-pill: 999px;
+  --sombra-card: 0 1px 3px rgba(17, 24, 39, 0.08);
+  --sombra-dropdown: 0 4px 12px rgba(17, 24, 39, 0.12);
+}
