@@ -211,3 +211,25 @@ export function nomesComCache() {
 // resultados é o único caso de "rede primeiro". Ela vai usar esta mesma
 // função com validade 0 (cache sempre vencido) ou uma função própria;
 // ficou de fora deste card de propósito.
+
+// ------------------------------------------------------------
+// Aviso "dados de 14h32" na tela (card #24, 3.2).
+//
+// Devolve true quando o dado veio do cache E a conexão está fora:
+//   - desatualizado = true: a rede foi tentada e falhou;
+//   - navigator.onLine === false: modo avião com cache ainda válido,
+//     em que o app nem chega a tentar a rede.
+//
+// O segundo caso é o que faz o aviso aparecer no modo avião dentro das
+// 24 h de validade — sem ele, o professor testaria o modo avião e não
+// veria aviso nenhum (critério P4).
+//
+// O texto e a hora ficam na tela: estados.js já tem criarAvisoOffline(salvoEm).
+// ------------------------------------------------------------
+export function veioDoCacheOffline(resultado) {
+  if (!resultado || resultado.origem !== 'cache') return false
+
+  if (resultado.desatualizado) return true
+
+  return typeof navigator !== 'undefined' && navigator.onLine === false
+}
