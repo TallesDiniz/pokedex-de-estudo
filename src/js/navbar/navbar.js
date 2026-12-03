@@ -1,5 +1,7 @@
-// Gera o menu a partir da lista de rotas.
-// Só entram no menu as rotas com label preenchido.
+// Gera o menu inferior a partir da lista única de rotas.
+// Só entram no menu as rotas com label preenchido (Início, Favoritos, Sobre).
+import estilos from './navbar.module.css'
+
 function navbar(itensMenu) {
   const navbarElement = document.getElementById('navbar')
 
@@ -8,18 +10,29 @@ function navbar(itensMenu) {
     let hashAtual = window.location.hash
     if (hashAtual === '' || hashAtual === '#') hashAtual = '#/'
 
-    navbarElement.innerHTML = `
-      <nav class="navbar">
-        ${itensMenu
-          .filter((item) => item.label !== '')
-          .map((item) => {
-            // Marca o item da tela atual (o visual vem do CSS)
-            const ativo = item.url === hashAtual ? 'ativo' : ''
-            return `<a href="${item.url}" class="navbar-item ${ativo}">${item.label}</a>`
-          })
-          .join('')}
-      </nav>
-    `
+    const nav = document.createElement('nav')
+    nav.className = estilos.barra
+    nav.setAttribute('aria-label', 'Navegação principal')
+
+    const lista = document.createElement('div')
+    lista.className = estilos.lista
+
+    for (const item of itensMenu) {
+      if (item.label === '') continue
+
+      const link = document.createElement('a')
+      link.href = item.url
+      link.textContent = item.label
+
+      const ativo = item.url === hashAtual
+      link.className = ativo ? `${estilos.item} ${estilos.ativo}` : estilos.item
+      if (ativo) link.setAttribute('aria-current', 'page')
+
+      lista.appendChild(link)
+    }
+
+    nav.appendChild(lista)
+    navbarElement.replaceChildren(nav)
   }
 
   render()

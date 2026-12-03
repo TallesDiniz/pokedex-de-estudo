@@ -1,0 +1,56 @@
+/*
+  sobre.module.css — visual da tela Sobre (#/sobre).
+  Só Flexbox (sem display: grid) e cores só de tokens.css.
+*/
+
+.tela {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-lg);
+}
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-sm);
+  padding: var(--espaco-lg);
+  border-radius: var(--raio-md);
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra-card);
+}
+
+.pergunta {
+  margin: 0;
+  font-size: var(--fonte-secao);
+  font-weight: 600;
+  color: var(--cor-primaria);
+}
+
+.texto {
+  margin: 0;
+  font-size: var(--fonte-corpo);
+  color: var(--cor-texto-secundario);
+}
+
+.destaque {
+  margin: 0;
+  font-size: var(--fonte-corpo);
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+.lista {
+  margin: 0;
+  padding-left: var(--espaco-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-xs);
+  color: var(--cor-texto-secundario);
+  font-size: var(--fonte-corpo);
+}
+
+.link {
+  font-weight: 600;
+  word-break: break-word;
+}

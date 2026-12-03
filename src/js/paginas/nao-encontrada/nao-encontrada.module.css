@@ -1,0 +1,49 @@
+/*
+  nao-encontrada.module.css — visual da tela 404.
+  Só Flexbox (sem display: grid) e cores só de tokens.css.
+*/
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--espaco-md);
+  padding: var(--espaco-xl) var(--espaco-lg);
+  border-radius: var(--raio-md);
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra-card);
+}
+
+.codigo {
+  margin: 0;
+  padding: var(--espaco-xs) var(--espaco-md);
+  border-radius: var(--raio-pill);
+  background: var(--cor-primaria-suave);
+  color: var(--cor-primaria);
+  font-size: var(--fonte-legenda);
+  font-weight: 700;
+}
+
+.texto {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--espaco-lg);
+  border-radius: var(--raio-sm);
+  background: var(--cor-primaria);
+  color: var(--cor-texto-inverso);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.botao:hover {
+  background: var(--cor-primaria-escura);
+}

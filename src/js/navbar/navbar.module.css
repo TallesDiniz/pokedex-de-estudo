@@ -1,0 +1,46 @@
+/*
+  navbar.module.css — barra de navegação inferior fixa.
+  Só Flexbox (sem display: grid) e cores só de tokens.css.
+*/
+
+.barra {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  background: var(--cor-superficie);
+  border-top: 1px solid var(--cor-borda);
+}
+
+.lista {
+  max-width: 440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: var(--espaco-xs) var(--espaco-sm);
+}
+
+.item {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: var(--fonte-legenda);
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+  border-radius: var(--raio-sm);
+}
+
+.item:hover {
+  background: var(--cor-superficie-hover);
+}
+
+.ativo {
+  color: var(--cor-primaria);
+  background: var(--cor-primaria-suave);
+}
