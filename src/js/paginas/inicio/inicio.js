@@ -1,8 +1,14 @@
 // Tela Início (#/): pergunta do app, campo de busca com autocomplete e exemplos rápidos.
 // O CSS desta tela está em inicio.module.css (CSS Module: as classes só valem aqui).
 import estilos from './inicio.module.css'
-import { buscarNomes, normalizarNome } from '../../servicos/api.js'
-import { mostrarCarregando, mostrarEstadoDoErro, mostrarVazio } from '../../estados/estados.js'
+import { normalizarNome } from '../../servicos/api.js'
+import { nomesComCache, veioDoCacheOffline } from '../../servicos/cache.js'
+import {
+  mostrarCarregando,
+  mostrarEstadoDoErro,
+  mostrarVazio,
+  criarAvisoOffline,
+} from '../../estados/estados.js'
 
 // Quantas sugestões aparecem no máximo embaixo do campo
 const MAX_SUGESTOES = 6
@@ -151,15 +157,14 @@ async function inicio(app) {
   `
   const area = app.querySelector('#area-busca')
 
-  // Busca a lista de nomes (autocomplete) mostrando os estados da tela.
-  // Quando o cache.js existir, trocar buscarNomes por buscarComCache e, se o dado
-  // veio do cache sem internet, mostrar criarAvisoOffline(salvoEm) no topo.
+  // Busca a lista de nomes (autocomplete) usando cache de 24 h.
+  // Se vier do cache sem internet, mostra o aviso "Sem internet · dados de HHhMM".
   async function carregar() {
     mostrarCarregando(area, 'Carregando pokémons...')
 
-    let nomes
+    let resultado
     try {
-      nomes = await buscarNomes()
+      resultado = await nomesComCache()
     } catch (erro) {
       mostrarEstadoDoErro(area, erro, carregar, {
         texto: 'A PokéAPI não devolveu nenhum pokémon.',
@@ -168,6 +173,8 @@ async function inicio(app) {
       })
       return
     }
+
+    const nomes = resultado.dados
 
     // Deu certo, mas a lista veio vazia: estado vazio
     if (nomes.length === 0) {
@@ -180,6 +187,9 @@ async function inicio(app) {
     }
 
     desenharBusca(area, nomes)
+    if (veioDoCacheOffline(resultado)) {
+      area.prepend(criarAvisoOffline(resultado.salvoEm))
+    }
   }
 
   carregar()

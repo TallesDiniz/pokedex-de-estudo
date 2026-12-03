@@ -1,13 +1,16 @@
 // Tela Resultados (#/resultados/pokemon/{nome}): o pokémon buscado, os tipos efetivos
 // contra ele e os 5 melhores por status geral, com filtros.
 // O CSS desta tela está em resultados.module.css.
-//
-// ATENÇÃO: por enquanto os dados vêm de mock.js (dados de mentira). Quando a frente A
-// entregar efetividade.js e a busca de candidatos, trocar a chamada em carregar().
 import estilos from './resultados.module.css'
-import { buscarResultadoMock } from './mock.js'
+import { buscarResultado } from '../../servicos/resultado.js'
+import { veioDoCacheOffline } from '../../servicos/cache.js'
 import { criarChipTipo } from '../../componentes/chipTipo.js'
-import { mostrarCarregando, mostrarEstadoDoErro, mostrarVazio } from '../../estados/estados.js'
+import {
+  mostrarCarregando,
+  mostrarEstadoDoErro,
+  mostrarVazio,
+  criarAvisoOffline,
+} from '../../estados/estados.js'
 
 // Quantos pokémons aparecem na lista
 const TOTAL_NA_LISTA = 5
@@ -244,9 +247,9 @@ async function resultados(app, parametros) {
   async function carregar() {
     mostrarCarregando(app, 'Buscando resultados...')
 
-    let dados
+    let resultado
     try {
-      dados = await buscarResultadoMock(parametros.nome)
+      resultado = await buscarResultado(parametros.nome)
     } catch (erro) {
       mostrarEstadoDoErro(app, erro, carregar, {
         texto: 'Não encontramos esse pokémon.',
@@ -258,7 +261,10 @@ async function resultados(app, parametros) {
       return
     }
 
-    desenharTela(app, dados)
+    desenharTela(app, resultado.dados)
+    if (veioDoCacheOffline(resultado)) {
+      app.prepend(criarAvisoOffline(resultado.salvoEm))
+    }
   }
 
   carregar()

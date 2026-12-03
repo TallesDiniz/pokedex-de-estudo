@@ -1,18 +1,16 @@
 // Tela Detalhe (#/detalhe/{id}): imagem, tipos, status base, total e
 // fraquezas/resistências/imunidades. O id vem do endereço, então F5 funciona.
 // O CSS desta tela está em detalhe.module.css.
-//
-// ATENÇÃO: o pokémon vem do api.js (real), mas as fraquezas ainda vêm de mock.js.
-// Quando a frente A entregar efetividade.js, trocar a chamada em carregarEfetividade().
 import estilos from './detalhe.module.css'
-import { buscarEfetividadeMock } from './mock.js'
-import { buscarPokemon } from '../../servicos/api.js'
+import { pokemonComCache, veioDoCacheOffline } from '../../servicos/cache.js'
+import { buscarEfetividade } from '../../servicos/efetividade.js'
 import { ehFavorito, alternarFavorito } from '../../servicos/favoritos.js'
 import { criarChipTipo, formatarMultiplicador } from '../../componentes/chipTipo.js'
 import {
   mostrarCarregando,
   mostrarEstadoDoErro,
   mostrarVazio,
+  criarAvisoOffline,
 } from '../../estados/estados.js'
 
 // Os seis status, na ordem da tela (campo = nome no nosso modelo)
@@ -223,7 +221,7 @@ function criarCartaoEfetividade(pokemon) {
 
     let efetividade
     try {
-      efetividade = await buscarEfetividadeMock(pokemon.tipos)
+      efetividade = await buscarEfetividade(pokemon.tipos)
     } catch (erro) {
       mostrarEstadoDoErro(area, erro, carregarEfetividade)
       return
@@ -268,15 +266,18 @@ async function detalhe(app, parametros) {
   async function carregar() {
     mostrarCarregando(app, 'Carregando pokémon...')
 
-    let pokemon
+    let resultado
     try {
-      pokemon = await buscarPokemon(id)
+      resultado = await pokemonComCache(id)
     } catch (erro) {
       mostrarEstadoDoErro(app, erro, carregar, textoNaoEncontrado)
       return
     }
 
-    desenharTela(app, pokemon)
+    desenharTela(app, resultado.dados)
+    if (veioDoCacheOffline(resultado)) {
+      app.prepend(criarAvisoOffline(resultado.salvoEm))
+    }
   }
 
   carregar()

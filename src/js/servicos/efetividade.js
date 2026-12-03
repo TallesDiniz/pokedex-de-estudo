@@ -10,7 +10,8 @@
 // nenhum fetch: quem busca é o api.js (regra A1).
 // ============================================================
 
-import { buscarTipo, TIPOS_EM_PT } from './api.js'
+import { TIPOS_EM_PT } from './api.js'
+import { tipoComCache } from './cache.js'
 
 // Os 18 tipos que existem no app, na ordem do mapa de tradução
 const TIPOS_ATACANTES = Object.keys(TIPOS_EM_PT)
@@ -72,10 +73,11 @@ export async function buscarEfetividade(tipos) {
   // Um pokémon não repete tipo, mas se repetir não pode contar duas vezes
   const tiposUnicos = [...new Set(tipos)]
 
-  // Busca as relações de dano de todos os tipos do pokémon ao mesmo tempo.
-  // Promise.all porque uma depende da outra para o cálculo: se uma falhar,
-  // não há como montar a lista, então o erro sobe inteiro.
-  const dadosDosTipos = await Promise.all(tiposUnicos.map((tipo) => buscarTipo(tipo)))
+  // Busca as relações de dano de todos os tipos do pokémon ao mesmo tempo (com cache,
+  // para funcionar também em modo avião quando os tipos já foram salvos).
+  const dadosDosTipos = await Promise.all(
+    tiposUnicos.map(async (tipo) => (await tipoComCache(tipo)).dados),
+  )
 
   const contra = calcularMultiplicadores(dadosDosTipos)
 
