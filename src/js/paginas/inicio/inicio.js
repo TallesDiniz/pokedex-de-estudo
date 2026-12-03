@@ -3,6 +3,7 @@
 import estilos from './inicio.module.css'
 import { normalizarNome } from '../../servicos/api.js'
 import { nomesComCache, veioDoCacheOffline } from '../../servicos/cache.js'
+import { criarIcone } from '../../componentes/icones.js'
 import {
   mostrarCarregando,
   mostrarEstadoDoErro,
@@ -66,7 +67,7 @@ function desenharBusca(area, nomes) {
     <div class="${estilos.blocos}">
       <form class="${estilos.cartao}" autocomplete="off" novalidate>
         <label class="${estilos.campo}">
-          <span aria-hidden="true">🔍</span>
+          <span class="icone-lupa" aria-hidden="true"></span>
           <input
             type="text"
             placeholder="Nome do pokémon"
@@ -94,6 +95,8 @@ function desenharBusca(area, nomes) {
   `
 
   const formulario = area.querySelector('form')
+  const espacoLupa = area.querySelector('.icone-lupa')
+  if (espacoLupa) espacoLupa.replaceWith(criarIcone('lupa'))
   const campo = area.querySelector('input')
   const lista = area.querySelector('ul')
   const aviso = area.querySelector('p[role="alert"]')

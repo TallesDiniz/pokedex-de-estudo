@@ -4,6 +4,9 @@
 import estilos from './resultados.module.css'
 import { buscarResultado } from '../../servicos/resultado.js'
 import { veioDoCacheOffline } from '../../servicos/cache.js'
+import { ehFavorito, alternarFavorito } from '../../servicos/favoritos.js'
+import { criarIcone } from '../../componentes/icones.js'
+import { definirAcaoTopo, criarBotaoFavoritarTopo } from '../../navbar/navbar.js'
 import { criarChipTipo } from '../../componentes/chipTipo.js'
 import {
   mostrarCarregando,
@@ -193,6 +196,43 @@ function criarLista(pokemons) {
   return lista
 }
 
+// ---------- Botão Favoritar no canto superior direito do cabeçalho ----------
+function configurarBotaoFavoritarTopo(alvo, areaAvisoFavorito) {
+  const botaoFavoritar = criarBotaoFavoritarTopo()
+
+  function mostrarFavorito(favoritado) {
+    botaoFavoritar.setAttribute('aria-pressed', String(favoritado))
+    const texto = document.createElement('span')
+    texto.textContent = favoritado ? 'Favoritado' : 'Favoritar'
+    botaoFavoritar.replaceChildren(
+      criarIcone(favoritado ? 'coracaoCheio' : 'coracao'),
+      texto,
+    )
+  }
+
+  mostrarFavorito(false)
+  ehFavorito(alvo.id).then((estaSalvo) => {
+    mostrarFavorito(estaSalvo)
+  })
+
+  botaoFavoritar.addEventListener('click', async () => {
+    areaAvisoFavorito.replaceChildren()
+    botaoFavoritar.disabled = true
+    try {
+      const ficouFavorito = await alternarFavorito(alvo)
+      mostrarFavorito(ficouFavorito)
+    } catch (erro) {
+      const aviso = criarElemento('div', estilos.avisoErro, erro.message)
+      aviso.setAttribute('role', 'alert')
+      areaAvisoFavorito.replaceChildren(aviso)
+    } finally {
+      botaoFavoritar.disabled = false
+    }
+  })
+
+  definirAcaoTopo(botaoFavoritar)
+}
+
 // ---------- Tela completa ----------
 function desenharTela(app, dados) {
   const { alvo, efetividade, candidatos } = dados
@@ -201,6 +241,7 @@ function desenharTela(app, dados) {
   const filtros = { semLendarios: false, semMiticos: false, semVariacoes: false, geracao: 0 }
 
   const tela = criarElemento('div', estilos.tela)
+  const areaAvisoFavorito = criarElemento('div', '')
   const areaLista = criarElemento('div', estilos.areaLista)
   const filtrosTela = criarFiltros(filtros, atualizarLista)
 
@@ -230,7 +271,10 @@ function desenharTela(app, dados) {
     }
   }
 
+  configurarBotaoFavoritarTopo(alvo, areaAvisoFavorito)
+
   tela.append(
+    areaAvisoFavorito,
     criarCartaoAlvo(alvo),
     criarCartaoEfetivos(alvo, efetividade),
     filtrosTela.elemento,

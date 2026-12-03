@@ -1,6 +1,6 @@
-// Tela Favoritos (#/favoritos): lê os favoritos salvos no Preferences,
-// abre o Detalhe ao tocar no card e permite remover direto da lista.
-// Cards #26 (3.4) e #27 (3.5) — Frente C (Talles).
+// Tela Favoritos (#/favoritos): segue o layout do Figma (6:75) —
+// título "Favoritos" no cabeçalho vermelho, cards com nome + pílula Remover no topo
+// e chips + "· Total" embaixo. Cards #26 (3.4) e #27 (3.5) — Frente C (Talles).
 import estilos from './favoritos.module.css'
 import { listarFavoritos, removerFavorito } from '../../servicos/favoritos.js'
 import { criarChipTipo } from '../../componentes/chipTipo.js'
@@ -27,7 +27,6 @@ function criarCartaoFavorito(pokemon, aoRemover) {
   cartao.setAttribute('role', 'link')
   cartao.setAttribute('aria-label', 'Abrir detalhes de ' + pokemon.nome)
 
-  // Tocar no card leva para a tela de Detalhe
   cartao.addEventListener('click', () => irParaDetalhe(pokemon.id))
   cartao.addEventListener('keydown', (evento) => {
     if (evento.key === 'Enter' || evento.key === ' ') {
@@ -48,21 +47,10 @@ function criarCartaoFavorito(pokemon, aoRemover) {
     miniatura.appendChild(criarElemento('span', estilos.placeholder, '?'))
   }
 
-  // Nome, total e chips de tipos
+  // Coluna da direita: linha 1 (Nome + Remover) e linha 2 (Chips + · Total)
   const info = criarElemento('div', estilos.info)
-  const linhaNome = criarElemento('div', estilos.linhaNome)
-  linhaNome.append(
-    criarElemento('span', estilos.nome, pokemon.nome),
-    criarElemento('span', estilos.total, 'Total ' + pokemon.total),
-  )
 
-  const chips = criarElemento('div', estilos.chips)
-  for (const tipo of pokemon.tipos) {
-    chips.appendChild(criarChipTipo(tipo))
-  }
-  info.append(linhaNome, chips)
-
-  // Botão remover direto (stopPropagation para não abrir o Detalhe)
+  const linhaTopo = criarElemento('div', estilos.linhaTopo)
   const botaoRemover = criarElemento('button', estilos.botaoRemover, 'Remover')
   botaoRemover.type = 'button'
   botaoRemover.setAttribute('aria-label', 'Remover ' + pokemon.nome + ' dos favoritos')
@@ -70,23 +58,24 @@ function criarCartaoFavorito(pokemon, aoRemover) {
     evento.stopPropagation()
     aoRemover(pokemon.id)
   })
+  linhaTopo.append(criarElemento('span', estilos.nome, pokemon.nome), botaoRemover)
 
-  cartao.append(miniatura, info, botaoRemover)
+  const linhaChips = criarElemento('div', estilos.linhaChips)
+  for (const tipo of pokemon.tipos) {
+    linhaChips.appendChild(criarChipTipo(tipo))
+  }
+  linhaChips.appendChild(criarElemento('span', estilos.total, '· Total ' + pokemon.total))
+
+  info.append(linhaTopo, linhaChips)
+  cartao.append(miniatura, info)
   return cartao
 }
 
 async function favoritos(app) {
   const tela = criarElemento('div', estilos.tela)
-
-  const cabecalho = criarElemento('div', estilos.cabecalho)
-  cabecalho.append(
-    criarElemento('h1', '', 'Favoritos'),
-    criarElemento('p', estilos.subtitulo, 'Salvos no aparelho para consulta rápida, mesmo sem internet.'),
-  )
-
   const areaErro = criarElemento('div', '')
   const areaLista = criarElemento('div', '')
-  tela.append(cabecalho, areaErro, areaLista)
+  tela.append(areaErro, areaLista)
   app.replaceChildren(tela)
 
   function mostrarErroGravacao(mensagem) {
@@ -114,7 +103,6 @@ async function favoritos(app) {
             const novaLista = await removerFavorito(id)
             desenharLista(novaLista)
           } catch (erro) {
-            // Card #27: avisa na tela sem perder a lista que estava salva
             mostrarErroGravacao(erro.message)
           }
         }),
@@ -123,7 +111,6 @@ async function favoritos(app) {
     areaLista.replaceChildren(container)
   }
 
-  // Lê os favoritos do Preferences ao abrir a tela
   const listaInicial = await listarFavoritos()
   desenharLista(listaInicial)
 }

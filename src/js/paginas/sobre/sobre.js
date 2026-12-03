@@ -1,8 +1,10 @@
-// Tela Sobre (#/sobre): explica o app, mostra o link da PokéAPI e a hora
-// da última atualização dos dados em cache. Não busca dados na API.
-// Card #22 (2.11) — Frente C (Talles).
+// Tela Sobre (#/sobre): segue o layout do Figma (6:172) —
+// título "Sobre" apenas no cabeçalho vermelho, card do app com faixa cinza de atualização
+// e card limpo da equipe. Não busca dados na API. Card #22 (2.11) — Frente C (Talles).
 import estilos from './sobre.module.css'
 import { formatarHora } from '../../estados/estados.js'
+import { criarIcone } from '../../componentes/icones.js'
+import { obterTema, alternarTema } from '../../servicos/tema.js'
 
 function criarElemento(tag, classe, texto) {
   const elemento = document.createElement(tag)
@@ -11,8 +13,6 @@ function criarElemento(tag, classe, texto) {
   return elemento
 }
 
-// Percorre as entradas salvas pelo cache.js (prefixo 'cache:') no localStorage
-// e devolve o timestamp (salvoEm) mais recente, ou null se ainda não houver cache.
 function obterUltimaAtualizacao() {
   let maisRecente = null
 
@@ -45,58 +45,70 @@ function formatarDataHora(salvoEm) {
 
 async function sobre(app) {
   const tela = criarElemento('div', estilos.tela)
-  tela.appendChild(criarElemento('h1', '', 'Sobre'))
 
-  // Cartão principal do app
+  // Card Sobre o App (com faixa cinza de última atualização no rodapé, igual ao Figma)
   const cartaoApp = criarElemento('section', estilos.cartao)
-  cartaoApp.append(
-    criarElemento('h2', '', 'Pokédex de estudo'),
-    criarElemento('p', estilos.pergunta, '“Qual pokémon vence esse tipo?”'),
-    criarElemento(
-      'p',
-      estilos.texto,
-      'Busque um pokémon pelo nome para descobrir os tipos efetivos contra ele (com destaque para dano 4×) e os 5 melhores candidatos por status geral.',
-    ),
-  )
+  const corpo = criarElemento('div', estilos.corpo)
 
-  // Cartão da API e última atualização
-  const cartaoDados = criarElemento('section', estilos.cartao)
-  const linkApi = criarElemento('a', estilos.link, 'https://pokeapi.co/')
+  const linkApi = criarElemento('a', estilos.link, 'Dados: PokéAPI (pokeapi.co)')
   linkApi.href = 'https://pokeapi.co/'
   linkApi.target = '_blank'
   linkApi.rel = 'noopener noreferrer'
 
-  const linhaApi = criarElemento('p', estilos.texto)
-  linhaApi.append('Dados fornecidos pela ', linkApi, ' (API aberta, sem chave).')
+  corpo.append(
+    criarElemento('h2', '', 'Pokédex de estudo'),
+    criarElemento(
+      'p',
+      estilos.texto,
+      'App de estudo para descobrir tipos efetivos e os 5 melhores pokémons por status geral. Pergunta do app: “Qual pokémon vence esse tipo?”.',
+    ),
+    linkApi,
+  )
 
   const ultima = obterUltimaAtualizacao()
   const textoAtualizacao = ultima
-    ? 'Última atualização dos dados: ' + formatarDataHora(ultima)
-    : 'Última atualização dos dados: nenhuma busca salva no aparelho ainda.'
+    ? 'Última atualização: ' + formatarDataHora(ultima)
+    : 'Última atualização: nenhuma busca salva ainda'
 
-  cartaoDados.append(
-    criarElemento('h2', '', 'Dados e atualização'),
-    linhaApi,
-    criarElemento('p', estilos.destaque, textoAtualizacao),
-  )
+  cartaoApp.append(corpo, criarElemento('div', estilos.rodape, textoAtualizacao))
 
-  // Cartão da equipe
-  const cartaoEquipe = criarElemento('section', estilos.cartao)
-  const lista = criarElemento('ul', estilos.lista)
-  for (const membro of [
-    'Talles Diniz — Base, rotas, favoritos e APK',
-    'Paulo Gustavo Lisboa — API, conversão, efetividade e cache',
-    'João Pedro do Carmo — Layout, tokens, estados e telas de busca',
-  ]) {
-    lista.appendChild(criarElemento('li', '', membro))
+  // Card de aparência (tema claro / escuro)
+  const cartaoTema = criarElemento('section', estilos.cartaoTema)
+  const infoTema = criarElemento('div', estilos.infoTema)
+  const statusTema = criarElemento('p', estilos.texto, '')
+  infoTema.append(criarElemento('h2', '', 'Aparência'), statusTema)
+
+  const botaoTema = criarElemento('button', estilos.botaoTema)
+  botaoTema.type = 'button'
+
+  function atualizarBotaoTema() {
+    const escuro = obterTema() === 'escuro'
+    statusTema.textContent = escuro ? 'Tema escuro ativado' : 'Tema claro ativado'
+    const rotulo = document.createElement('span')
+    rotulo.textContent = escuro ? 'Tema claro' : 'Tema escuro'
+    botaoTema.replaceChildren(criarIcone(escuro ? 'sol' : 'lua'), rotulo)
   }
+
+  atualizarBotaoTema()
+  botaoTema.addEventListener('click', () => {
+    alternarTema()
+    atualizarBotaoTema()
+    // Atualiza também o ícone do cabeçalho
+    window.dispatchEvent(new Event('hashchange'))
+  })
+
+  cartaoTema.append(infoTema, botaoTema)
+
+  // Card Equipe (mesma estrutura compacta do Figma)
+  const cartaoEquipe = criarElemento('section', estilos.cartaoEquipe)
   cartaoEquipe.append(
-    criarElemento('h2', '', 'Equipe · FATEC Mogi das Cruzes'),
-    criarElemento('p', estilos.texto, 'Programação para Dispositivos Móveis — Prof. Rodrigo dos Santos Faustino'),
-    lista,
+    criarElemento('p', estilos.rotuloEquipe, 'Equipe · FATEC Mogi das Cruzes · Prof. Rodrigo Faustino'),
+    criarElemento('p', estilos.membro, 'Talles Diniz — Base, rotas, favoritos e APK'),
+    criarElemento('p', estilos.membro, 'Paulo Gustavo Lisboa — API, conversão, efetividade e cache'),
+    criarElemento('p', estilos.membro, 'João Pedro do Carmo — Layout, tokens, estados e telas'),
   )
 
-  tela.append(cartaoApp, cartaoDados, cartaoEquipe)
+  tela.append(cartaoApp, cartaoTema, cartaoEquipe)
   app.replaceChildren(tela)
 }
 

@@ -1,5 +1,9 @@
 import { mapaderotas, paginaNaoEncontrada } from './rotas/rotas.js'
 import { navbar } from './navbar/navbar.js'
+import { iniciarTema } from './servicos/tema.js'
+
+// Aplica o tema salvo (claro ou escuro) antes de desenhar as telas
+iniciarTema()
 
 // Elemento onde cada tela é desenhada
 const app = document.getElementById('app')

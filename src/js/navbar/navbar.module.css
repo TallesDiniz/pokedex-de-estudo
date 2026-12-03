@@ -1,8 +1,123 @@
 /*
-  navbar.module.css — barra de navegação inferior fixa.
-  Só Flexbox (sem display: grid) e cores só de tokens.css.
+  navbar.module.css — cabeçalho superior vermelho Pokédex (56px) e barra inferior fixa (60px),
+  seguindo o protótipo do Figma. Só Flexbox (sem display: grid) e cores só de tokens.css.
 */
 
+/* Cabeçalho superior vermelho Pokédex */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--cor-primaria);
+  color: var(--cor-texto-inverso);
+  box-shadow: var(--sombra-card);
+}
+
+.topoConteudo {
+  position: relative;
+  max-width: 440px;
+  margin: 0 auto;
+  min-height: 56px;
+  padding: var(--espaco-sm) var(--espaco-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-md);
+}
+
+.topoCentralizado {
+  justify-content: center;
+}
+
+.botaoTema {
+  min-height: 36px;
+  padding: 0 var(--espaco-sm);
+  border: 0;
+  border-radius: var(--raio-pill);
+  background: transparent;
+  color: var(--cor-texto-inverso);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.botaoTema:hover {
+  background: var(--cor-primaria-escura);
+}
+
+.botaoTemaDireita {
+  position: absolute;
+  right: var(--espaco-md);
+}
+
+.topoEsquerda {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-md);
+}
+
+.topoCentralizado .topoEsquerda {
+  flex: 0 1 auto;
+  gap: var(--espaco-sm);
+}
+
+.botaoVoltar {
+  min-height: 36px;
+  padding: 0 var(--espaco-xs);
+  border: 0;
+  border-radius: var(--raio-sm);
+  background: transparent;
+  color: var(--cor-texto-inverso);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.botaoVoltar:hover {
+  background: var(--cor-primaria-escura);
+}
+
+.topoTitulo {
+  min-width: 0;
+  font-size: var(--fonte-secao);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--cor-texto-inverso);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Slot do botão Favoritar no canto superior direito (Detalhe e Resultados) */
+.topoAcao {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.botaoTopoFavoritar {
+  min-height: 32px;
+  padding: var(--espaco-xs) var(--espaco-md);
+  border: 1px solid var(--cor-texto-inverso);
+  border-radius: var(--raio-pill);
+  background: var(--cor-primaria-escura);
+  color: var(--cor-texto-inverso);
+  font-size: var(--fonte-legenda);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-xs);
+}
+
+.botaoTopoFavoritar[aria-pressed='true'] {
+  background: var(--cor-superficie);
+  color: var(--cor-primaria);
+  border-color: var(--cor-superficie);
+}
+
+/* Barra de navegação inferior fixa (60px, como no Figma) */
 .barra {
   position: fixed;
   left: 0;
@@ -16,22 +131,25 @@
 .lista {
   max-width: 440px;
   margin: 0 auto;
+  min-height: 60px;
   display: flex;
   align-items: center;
-  justify-content: space-around;
-  padding: var(--espaco-xs) var(--espaco-sm);
+  justify-content: space-between;
+  padding: var(--espaco-sm) var(--espaco-xl);
 }
 
 .item {
-  flex: 1 1 0;
-  min-width: 0;
   min-height: 44px;
+  padding: 0 var(--espaco-sm);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: var(--espaco-xs);
   text-decoration: none;
   font-size: var(--fonte-legenda);
-  font-weight: 600;
+  font-weight: 500;
+  line-height: 1.4;
   color: var(--cor-texto-suave);
   border-radius: var(--raio-sm);
 }
@@ -42,5 +160,5 @@
 
 .ativo {
   color: var(--cor-primaria);
-  background: var(--cor-primaria-suave);
+  font-weight: 600;
 }

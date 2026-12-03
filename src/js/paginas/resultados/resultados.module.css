@@ -228,3 +228,38 @@
   color: var(--cor-texto-secundario);
   text-align: center;
 }
+
+/* Botão Favoritar no canto superior direito da tela Resultados */
+.topoAcoes {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.botaoFavoritar {
+  min-height: 40px;
+  padding: 0 var(--espaco-md);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-sm);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-xs);
+}
+
+.botaoFavoritar[aria-pressed='true'] {
+  border-color: var(--cor-primaria);
+  background: var(--cor-primaria-suave);
+  color: var(--cor-primaria-escura);
+}
+
+.avisoErro {
+  padding: var(--espaco-md);
+  border-radius: var(--raio-sm);
+  border: 1px solid var(--cor-erro-texto);
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro-texto);
+  font-size: var(--fonte-corpo);
+}

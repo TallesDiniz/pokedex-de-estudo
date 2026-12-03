@@ -1,24 +1,12 @@
 /*
-  favoritos.module.css — visual da tela Favoritos (#/favoritos).
+  favoritos.module.css — visual da tela Favoritos (#/favoritos), seguindo o Figma (6:75).
   Só Flexbox (sem display: grid) e cores só de tokens.css.
 */
 
 .tela {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-lg);
-}
-
-.cabecalho {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espaco-xs);
-}
-
-.subtitulo {
-  margin: 0;
-  font-size: var(--fonte-corpo);
-  color: var(--cor-texto-secundario);
+  gap: var(--espaco-md);
 }
 
 .avisoErro {
@@ -55,21 +43,22 @@
 .miniatura {
   flex: 0 0 auto;
   max-width: 56px;
+  padding: var(--espaco-xs);
+  border-radius: var(--raio-sm);
+  background: var(--cor-superficie-hover);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .imagem {
-  max-width: 56px;
-  max-height: 56px;
+  max-width: 48px;
+  max-height: 48px;
   object-fit: contain;
 }
 
 .placeholder {
   padding: var(--espaco-sm) var(--espaco-md);
-  border-radius: var(--raio-sm);
-  background: var(--cor-fundo);
   color: var(--cor-texto-suave);
   font-size: var(--fonte-legenda);
 }
@@ -82,14 +71,15 @@
   gap: var(--espaco-xs);
 }
 
-.linhaNome {
+.linhaTopo {
   display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: var(--espaco-xs);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-sm);
 }
 
 .nome {
+  min-width: 0;
   font-size: var(--fonte-secao);
   font-weight: 600;
   color: var(--cor-texto);
@@ -97,22 +87,25 @@
   overflow-wrap: anywhere;
 }
 
-.total {
-  font-size: var(--fonte-legenda);
-  font-weight: 600;
-  color: var(--cor-texto-secundario);
-}
-
-.chips {
+.linhaChips {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: var(--espaco-xs);
 }
 
+.total {
+  font-size: var(--fonte-legenda);
+  font-weight: 500;
+  color: var(--cor-texto-secundario);
+}
+
 .botaoRemover {
   flex: 0 0 auto;
-  padding: var(--espaco-xs) var(--espaco-md);
-  border-color: var(--cor-erro-fundo);
+  min-height: 28px;
+  padding: var(--espaco-xs) var(--espaco-sm);
+  border: 0;
+  border-radius: var(--raio-pill);
   background: var(--cor-erro-fundo);
   color: var(--cor-erro-texto);
   font-size: var(--fonte-legenda);
@@ -120,5 +113,5 @@
 }
 
 .botaoRemover:hover {
-  border-color: var(--cor-erro-texto);
+  opacity: 0.85;
 }

@@ -5,6 +5,8 @@ import estilos from './detalhe.module.css'
 import { pokemonComCache, veioDoCacheOffline } from '../../servicos/cache.js'
 import { buscarEfetividade } from '../../servicos/efetividade.js'
 import { ehFavorito, alternarFavorito } from '../../servicos/favoritos.js'
+import { criarIcone } from '../../componentes/icones.js'
+import { definirAcaoTopo, criarBotaoFavoritarTopo } from '../../navbar/navbar.js'
 import { criarChipTipo, formatarMultiplicador } from '../../componentes/chipTipo.js'
 import {
   mostrarCarregando,
@@ -61,20 +63,18 @@ function voltar() {
   }
 }
 
-// ---------- Topo: Voltar e Favoritar (cards #26 e #27) ----------
-function criarTopo(pokemon, areaAvisoFavorito) {
-  const topo = criarElemento('div', estilos.topo)
-
-  const botaoVoltar = criarElemento('button', estilos.botaoTopo, '← Voltar')
-  botaoVoltar.type = 'button'
-  botaoVoltar.addEventListener('click', voltar)
-
-  const botaoFavoritar = criarElemento('button', estilos.botaoTopo)
-  botaoFavoritar.type = 'button'
+// ---------- Botão Favoritar no canto superior direito do cabeçalho (cards #26 e #27) ----------
+function configurarBotaoFavoritarTopo(pokemon, areaAvisoFavorito) {
+  const botaoFavoritar = criarBotaoFavoritarTopo()
 
   function mostrarFavorito(favoritado) {
     botaoFavoritar.setAttribute('aria-pressed', String(favoritado))
-    botaoFavoritar.textContent = favoritado ? '♥ Favoritado' : '♡ Favoritar'
+    const texto = document.createElement('span')
+    texto.textContent = favoritado ? 'Favoritado' : 'Favoritar'
+    botaoFavoritar.replaceChildren(
+      criarIcone(favoritado ? 'coracaoCheio' : 'coracao'),
+      texto,
+    )
   }
 
   mostrarFavorito(false)
@@ -100,8 +100,7 @@ function criarTopo(pokemon, areaAvisoFavorito) {
     }
   })
 
-  topo.append(botaoVoltar, botaoFavoritar)
-  return topo
+  definirAcaoTopo(botaoFavoritar)
 }
 
 // ---------- Card principal: imagem, nome, número e tipos ----------
@@ -238,8 +237,8 @@ function criarCartaoEfetividade(pokemon) {
 function desenharTela(app, pokemon) {
   const tela = criarElemento('div', estilos.tela)
   const areaAvisoFavorito = criarElemento('div', '')
+  configurarBotaoFavoritarTopo(pokemon, areaAvisoFavorito)
   tela.append(
-    criarTopo(pokemon, areaAvisoFavorito),
     areaAvisoFavorito,
     criarCartaoPrincipal(pokemon),
     criarCartaoStats(pokemon),
