@@ -7,6 +7,7 @@
 import estilos from './detalhe.module.css'
 import { buscarEfetividadeMock } from './mock.js'
 import { buscarPokemon } from '../../servicos/api.js'
+import { ehFavorito, alternarFavorito } from '../../servicos/favoritos.js'
 import { criarChipTipo, formatarMultiplicador } from '../../componentes/chipTipo.js'
 import {
   mostrarCarregando,
@@ -62,26 +63,43 @@ function voltar() {
   }
 }
 
-// ---------- Topo: Voltar e Favoritar ----------
-function criarTopo() {
+// ---------- Topo: Voltar e Favoritar (cards #26 e #27) ----------
+function criarTopo(pokemon, areaAvisoFavorito) {
   const topo = criarElemento('div', estilos.topo)
 
   const botaoVoltar = criarElemento('button', estilos.botaoTopo, '← Voltar')
   botaoVoltar.type = 'button'
   botaoVoltar.addEventListener('click', voltar)
 
-  // TODO (frente C, card #26/#27): o botão ainda NÃO grava nada.
-  // Aqui só alterna o visual. A gravação real no Preferences e a leitura dos
-  // favoritos ao abrir a tela vêm quando a parte de Favoritos for feita.
   const botaoFavoritar = criarElemento('button', estilos.botaoTopo)
   botaoFavoritar.type = 'button'
+
   function mostrarFavorito(favoritado) {
     botaoFavoritar.setAttribute('aria-pressed', String(favoritado))
     botaoFavoritar.textContent = favoritado ? '♥ Favoritado' : '♡ Favoritar'
   }
+
   mostrarFavorito(false)
-  botaoFavoritar.addEventListener('click', () => {
-    mostrarFavorito(botaoFavoritar.getAttribute('aria-pressed') !== 'true')
+
+  // Lê do Preferences ao abrir a tela (operação assíncrona)
+  ehFavorito(pokemon.id).then((estaSalvo) => {
+    mostrarFavorito(estaSalvo)
+  })
+
+  botaoFavoritar.addEventListener('click', async () => {
+    areaAvisoFavorito.replaceChildren()
+    botaoFavoritar.disabled = true
+    try {
+      const ficouFavorito = await alternarFavorito(pokemon)
+      mostrarFavorito(ficouFavorito)
+    } catch (erro) {
+      // Card #27: falha na gravação avisa na tela sem perder a lista salva
+      const aviso = criarElemento('div', estilos.avisoErro, erro.message)
+      aviso.setAttribute('role', 'alert')
+      areaAvisoFavorito.replaceChildren(aviso)
+    } finally {
+      botaoFavoritar.disabled = false
+    }
   })
 
   topo.append(botaoVoltar, botaoFavoritar)
@@ -221,8 +239,10 @@ function criarCartaoEfetividade(pokemon) {
 // ---------- Tela completa ----------
 function desenharTela(app, pokemon) {
   const tela = criarElemento('div', estilos.tela)
+  const areaAvisoFavorito = criarElemento('div', '')
   tela.append(
-    criarTopo(),
+    criarTopo(pokemon, areaAvisoFavorito),
+    areaAvisoFavorito,
     criarCartaoPrincipal(pokemon),
     criarCartaoStats(pokemon),
     criarCartaoEfetividade(pokemon),

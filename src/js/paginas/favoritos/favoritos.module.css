@@ -1,0 +1,124 @@
+/*
+  favoritos.module.css — visual da tela Favoritos (#/favoritos).
+  Só Flexbox (sem display: grid) e cores só de tokens.css.
+*/
+
+.tela {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-lg);
+}
+
+.cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-xs);
+}
+
+.subtitulo {
+  margin: 0;
+  font-size: var(--fonte-corpo);
+  color: var(--cor-texto-secundario);
+}
+
+.avisoErro {
+  padding: var(--espaco-md);
+  border-radius: var(--raio-sm);
+  border: 1px solid var(--cor-erro-texto);
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro-texto);
+  font-size: var(--fonte-corpo);
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-md);
+}
+
+.cartao {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-md);
+  padding: var(--espaco-md);
+  border-radius: var(--raio-md);
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra-card);
+  cursor: pointer;
+}
+
+.cartao:hover {
+  background: var(--cor-superficie-hover);
+}
+
+.miniatura {
+  flex: 0 0 auto;
+  max-width: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imagem {
+  max-width: 56px;
+  max-height: 56px;
+  object-fit: contain;
+}
+
+.placeholder {
+  padding: var(--espaco-sm) var(--espaco-md);
+  border-radius: var(--raio-sm);
+  background: var(--cor-fundo);
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-legenda);
+}
+
+.info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-xs);
+}
+
+.linhaNome {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--espaco-xs);
+}
+
+.nome {
+  font-size: var(--fonte-secao);
+  font-weight: 600;
+  color: var(--cor-texto);
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+}
+
+.total {
+  font-size: var(--fonte-legenda);
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-xs);
+}
+
+.botaoRemover {
+  flex: 0 0 auto;
+  padding: var(--espaco-xs) var(--espaco-md);
+  border-color: var(--cor-erro-fundo);
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro-texto);
+  font-size: var(--fonte-legenda);
+  font-weight: 600;
+}
+
+.botaoRemover:hover {
+  border-color: var(--cor-erro-texto);
+}

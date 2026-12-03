@@ -209,3 +209,13 @@
   color: var(--cor-texto-secundario);
   text-align: center;
 }
+
+/* Aviso de falha ao gravar favorito no Preferences (card #27) */
+.avisoErro {
+  padding: var(--espaco-md);
+  border-radius: var(--raio-sm);
+  border: 1px solid var(--cor-erro-texto);
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro-texto);
+  font-size: var(--fonte-corpo);
+}
